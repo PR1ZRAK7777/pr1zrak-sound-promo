@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090910">
+<meta name="description" content="Найди трек по голосовому, ссылке или паре слов. Попробуй музыкальное демо PR1ZRAK SOUND и открой бота в Telegram.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PR1ZRAK SOUND · Музыка в Telegram</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f8f7ff;background:#090910;font:16px/1.5 system-ui,sans-serif}
+main,header,footer{width:min(1120px,90%);margin:auto}
+header,footer,.row,.player{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:82px;border-bottom:1px solid #ffffff19}
+b{letter-spacing:.06em;font-size:14px}
+b span{color:#a7a4be;font-weight:450}
+a,button{color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;font:inherit;transition:transform .2s,background-color .2s}
+button:hover,a:hover{transform:translateY(-2px)}
+a:focus-visible,button:focus-visible{outline:3px solid #8ffbef}
+.top{border:1px solid #ffffff32;border-radius:28px;padding:9px 18px;font-size:14px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding:64px 0}
+small{font:600 12px monospace;letter-spacing:.14em;color:#bbb0ff}
+h1{font-size:clamp(54px,6.6vw,92px);line-height:.98;letter-spacing:-.07em;margin:24px 0}
+em{font-style:normal;color:#b8a2ff}
+p{color:#b5b4c9;font-size:18px;max-width:440px;margin:18px 0 30px}
+.cta{display:inline-flex;align-items:center;gap:14px;border-radius:40px;padding:17px 25px;background:#d3c7ff;color:#151126;font-weight:700}
+.cta:hover{background:#e2daff}
+.demo{background:radial-gradient(ellipse at 60% 25%,#553c8c66,transparent 65%),linear-gradient(140deg,#1d1b32,#0d101c 80%);border:1px solid #ffffff24;border-radius:36px;padding:25px;box-shadow:0 12px 110px #583eff19;min-width:0}
+canvas{display:block;width:100%;aspect-ratio:1.55}
+.player{background:#ffffff0b;padding:13px 15px;border-radius:24px;border:1px solid #ffffff19}
+button{border-radius:50%;width:46px;height:46px;padding:0;display:grid;place-items:center}
+button:hover{background:#ffffff15}
+#play{background:#f7f5ff;color:#110d24;width:54px;height:54px;flex-shrink:0}
+#name{margin-right:auto;font-size:18px;font-weight:650}
+#name span{display:block;font-size:12px;color:#b7b3cd;font-weight:400}
+svg{width:24px;height:24px;vertical-align:middle;fill:currentColor}
+#count{font:13px monospace;color:#d4d0e7}
+.features{border-top:1px solid #ffffff20;display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:48px 0}
+h2{font-size:23px;letter-spacing:-.04em;margin:10px 0}
+.features p,footer{font-size:15px;margin-top:8px}
+footer{padding:26px 0 42px;border-top:1px solid #ffffff20;color:#bcb9d0}
+footer a{color:#cec1ff;font-weight:650}
+@media(max-width:780px){
+.hero,.features{grid-template-columns:1fr;gap:32px;padding:34px 0}
+header{height:66px}.top{padding:7px 12px;font-size:13px}b{font-size:12px}
+h1{margin:14px 0}p{font-size:16px;margin:14px 0 22px}
+.demo{padding:16px;border-radius:26px}.player{padding:9px;gap:4px}#name{font-size:15px}
+button{width:36px}#play{width:44px;height:44px;margin-right:6px}
+.features p{margin-bottom:0}footer{flex-wrap:wrap}
+}
+</style>
+<header><b><svg viewBox="0 0 24 24" fill="none" style="color:#b7a0ff"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M2 10v4m5-8v12m5-16v20m5-16v12m5-8v4"/></svg> PR1ZRAK <span>SOUND</span></b><a class="top" href="https://t.me/PR1ZRAKWORK_BOT">В Telegram ↗</a></header>
+<main>
+<section class="hero">
+<div><small>МУЗЫКАЛЬНЫЙ БОТ</small>
+<h1>Слышишь?<br><em>Найди трек.</em></h1>
+<p>Пришли боту голосовое, ссылку или пару слов из песни. Найди полную запись и собери свою коллекцию в Telegram.</p>
+<a class="cta" href="https://t.me/PR1ZRAKWORK_BOT"><svg viewBox="0 0 24 24"><path d="M21 3 2 10q-2 1 0 2l5 1.5 11-7-8.5 8 8 6q1.5 1 2-1L22.5 4Q23 2 21 3"/></svg>Открыть бота</a></div>
+<div class="demo"><div class="row"><small>ЗВУКОВОЕ ДЕМО</small><span id="count">01 / 03</span></div>
+<canvas width="930" height="600" aria-hidden="true"></canvas>
+<div class="player">
+<button id="play" aria-label="Слушать демо"><svg viewBox="0 0 24 24"><path id="icon" d="M6 3v18l15-9Z"/></svg></button>
+<div id="name" aria-live="polite">Полночь<span>Нажми ▶</span></div>
+<button id="prev" aria-label="Предыдущий мотив"><svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zM19 5v14L8 12Z"/></svg></button>
+<button id="next" aria-label="Следующий мотив"><svg viewBox="0 0 24 24"><path d="M17 5h2v14h-2zM5 5v14l11-7Z"/></svg></button>
+</div></div></section>
+<section class="features">
+<article><small>01 / ПОИСК</small><h2>Песня из видео</h2><p>Отправь фрагмент или кружок. Бот попробует распознать музыку по звуку.</p></article>
+<article><small>02 / ВОЛНА</small><h2>Подборка под твой вкус</h2><p>Собери 15 треков, чтобы открыть Волну в плеере. Она учитывает прослушивания и пропуски.</p></article>
+<article><small>03 / VIP</small><h2>Плеер и безлимит</h2><p>Слушай коллекцию в плеере и скачивай без дневного лимита. Условия и пробный день — в боте.</p></article>
+</section>
+</main><footer>PR1ZRAK SOUND<a href="https://t.me/PR1ZRAKWORK_BOT?start=player_vip">Посмотреть VIP ↗</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const modes=[['Полночь',96,[-12,3,7,10,-5,7,3,0,-4,3,7,12,-7,7,5,3]],['Прилив',112,[-7,0,5,9,0,7,12,9,-3,5,9,12,-5,2,7,5]],['Неон',128,[-12,0,7,3,-12,10,7,3,-9,3,10,7,-5,2,7,10]]];
+let mode=0,ctx,master,playing=false,timer,step,when,analyser,data;
+function paint(){
+ $('icon').setAttribute('d',playing?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3v18l15-9Z');
+ $('play').setAttribute('aria-label',playing?'Пауза':'Слушать демо');
+ $('count').textContent='0'+(mode+1)+' / 03';
+ $('name').firstChild.nodeValue=modes[mode][0];
+ $('name').lastChild.textContent=playing?modes[mode][1]+' BPM · демо':'Нажми ▶';
+}
+function note(freq,start,length,level,type,drum=false){
+ const o=ctx.createOscillator(),g=ctx.createGain();
+ o.type=type;o.frequency.setValueAtTime(freq,start);
+ if(drum)o.frequency.exponentialRampToValueAtTime(45,start+.09);
+ g.gain.setValueAtTime(0,start);g.gain.linearRampToValueAtTime(level,start+.009);
+ g.gain.exponentialRampToValueAtTime(.0001,start+length);
+ o.connect(g).connect(master);o.start(start);o.stop(start+length);
+}
+function tick(){
+ const [,bpm,notes]=modes[mode];
+ if(when<ctx.currentTime)when=ctx.currentTime+.02;
+ while(when<ctx.currentTime+.18){
+  const n=notes[step%16],f=220*2**(n/12);
+  note(f,when,.68,.14,'triangle');
+  note(f*2,when+.012,.47,.045,'sine');
+  if(step%4===0)note(f/2,when,1.05,.21,'sine');
+  if(step%2===0)note(135,when,.25,.24,'sine',true);
+  if(step%4===2)note(910,when,.08,.035,'triangle');
+  step++;when+=30/bpm;
+ }
+}
+function stop(){
+ clearInterval(timer);playing=false;
+ if(master){const old=master;old.gain.setTargetAtTime(0,ctx.currentTime,.012);setTimeout(()=>old.disconnect(),120);master=null}
+ paint();draw(0);
+}
+function start(){
+ try{
+ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();analyser=ctx.createAnalyser();analyser.fftSize=256;data=new Uint8Array(128);analyser.connect(ctx.destination)}
+ ctx.resume().catch(()=>{stop();$('name').lastChild.textContent='Звук недоступен'});
+ master=ctx.createGain();master.gain.value=.65;master.connect(analyser);
+ step=0;when=ctx.currentTime+.04;playing=true;tick();timer=setInterval(tick,55);paint();draw(0);
+ }catch{stop();$('name').lastChild.textContent='Звук недоступен'}
+}
+$('play').onclick=()=>playing?stop():start();
+for(const [id,d] of [['next',1],['prev',-1]])$(id).onclick=()=>{const resume=playing;stop();mode=(mode+d+3)%3;paint();draw(0);if(resume)start()};
+const c=document.querySelector('canvas').getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let frame;
+function draw(ms){
+ cancelAnimationFrame(frame);
+ let beat=0;
+ if(playing&&!reduce.matches){analyser.getByteFrequencyData(data);beat=data[2]/255}
+ c.clearRect(0,0,930,600);c.save();c.translate(465,300);
+ const t=ms*.00075,h=[253,185,323][mode];
+ c.rotate(-.27);
+ for(let i=0;i<64;i++){
+  const k=i/64;
+  c.strokeStyle='hsla('+(h+55*k)+',95%,'+(66+22*k)+'%,.42)';
+  c.lineWidth=1.6;c.beginPath();
+  for(let j=0;j<=300;j++){
+   const a=j*Math.PI/150,r=175+beat*20+33*Math.sin(3*a+t+3*k)+18*Math.cos(5*a-t+5*k);
+   const x=r*Math.cos(a)*(1+1.02*k),y=r*Math.sin(a)*(1.12-.59*k)+50*Math.cos(a*2+4*k+t);
+   c.lineTo(x,y);
+  }c.stroke()
+ }
+ c.restore();if(playing&&!reduce.matches)frame=requestAnimationFrame(draw);
+}
+draw(0);window.addEventListener('pagehide',stop);
+</script>
+</html>
